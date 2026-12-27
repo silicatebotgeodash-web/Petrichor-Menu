@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ekstrak zip
+        run: |
+          for f in *.zip; do [ -f "$f" ] && unzip -o "$f"; done
+          test -f mod.json || { echo "error: mod.json tidak ada, upload zip ke halaman utama repo"; exit 1; }
       - uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
